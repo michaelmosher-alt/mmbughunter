@@ -15,10 +15,10 @@ with Antithesis injecting node kills, stops, pauses and network partitions into 
 | 3 | An error message prints `%!w(<nil>)` | Low | Confirmed |
 
 The security-critical guarantee held: **different labels never shared an identity** (about 1.6k
-checks in run 1, 0 failures).
+checks in run 1 and 1.4k in run 2, 0 failures).
 
 Run `271375dcbc610dee54b256cc89cc297e-69-2` (basic_test, 24 compute hours, high_availability faults).
-Run 1 completed (35 min). Run 2 `6ec90fb614f6dfdb1107f6af5bf41265-69-2` was read at about 20 minutes. Evidence is in [`evidence/`](evidence/).
+Run 1 completed (35 min). Run 2 `6ec90fb614f6dfdb1107f6af5bf41265-69-2` completed too. Evidence is in [`evidence/`](evidence/).
 
 ## 1. Leaked etcd distributed lock permanently blocks identity allocation (HIGH, confirmed)
 
@@ -49,8 +49,8 @@ context deadline exceeded" during network faults.
 **Impact:** pods with those labels on other nodes can't get a security identity, so endpoint
 regeneration stalls cluster-wide for that label set until the holding agent restarts.
 
-**Run 2 update:** with 30 s allocation timeouts, the after-faults check had 0 failures in 864
-checks at about 20 minutes. The leak needs a lock attempt whose outcome is ambiguous, which a
+**Run 2 update:** with 30 s allocation timeouts, the after-faults check had 0 failures in about 1.5k
+checks in the completed run. The leak needs a lock attempt whose outcome is ambiguous, which a
 3 s deadline makes common and agent-like timeouts make rare. I still rate it a real defect
 (nothing cleans up the orphaned key), but its frequency in production is unproven.
 
@@ -66,8 +66,8 @@ the held lock keys and live leases. Log: `evidence/quiescent.log.gz`, etcd state
 ## 2. The same labels get two live identities that persist (MEDIUM, confirmed in run 2)
 
 Run 2 `6ec90fb614f6dfdb1107f6af5bf41265-69-2` enabled local key sync (30 s), master key
-protection, and 30 s allocation timeouts, as agents use. The property still failed: 45 failing
-examples at about 20 of 30 minutes.
+protection, and 30 s allocation timeouts, as agents use. The property still failed: 98 failing
+examples in the completed run.
 
 **Evidence, at moment (5839465194551504181, 126.77):** etcd holds two master keys for
 `app=svc1`, `/id/278` (create_rev 101) and `/id/273` (create_rev 113). Each has live value
@@ -106,14 +106,14 @@ Cosmetic, but it hides that the real reason was "ID already taken".
   stops and partitions. I haven't confirmed whether they're the fault mechanism or an etcd crash.
   They aren't Cilium code.
 
-## Guarantees that held, so far
+## Guarantees that held
 
 - Different labels never shared an identity: 802 checks, 0 failures. This is the security-critical one.
 - IDs stayed in range.
 - Repeat allocations were stable.
 - Cache lookups by ID never returned the wrong labels.
 
-Final in run 1, which completed: all four passed, with 1.6k to 1.7k checks each.
+Final in both completed runs: all four passed, with 1.4k to 1.7k checks each.
 
 ## The workload
 
