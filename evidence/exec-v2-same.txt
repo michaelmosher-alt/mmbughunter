@@ -1,0 +1,18 @@
+== svc1 value keys
+{"k":"cilium/state/identities/v1/value/k8s:app=svc1;k8s:io.kubernetes.pod.namespace=ns1/agent0","v":"273","lease":1481299978509857037,"cr":123,"mr":123}
+{"k":"cilium/state/identities/v1/value/k8s:app=svc1;k8s:io.kubernetes.pod.namespace=ns1/agent2","v":"278","lease":7209034279594989840,"cr":250,"mr":250}
+{"k":"cilium/state/identities/v1/value/k8s:app=svc1;k8s:io.kubernetes.pod.namespace=ns1/agent3","v":"273","lease":1481299978509857043,"cr":119,"mr":119}
+== id 273/278
+{"v":"k8s:app=svc1;k8s:io.kubernetes.pod.namespace=ns1","cr":113}
+{"v":"k8s:app=svc1;k8s:io.kubernetes.pod.namespace=ns1","cr":101}
+== leases
+found 8 leases
+640ba27b70df9905
+148ea27b70dfb108
+1867a27b70df640b
+148ea27b70dfb10d
+640ba27b70df990e
+640ba27b70df9910
+148ea27b70dfb113
+148ea27b70dfb104
+end moment: -7428929754768162823 126.80286951339804

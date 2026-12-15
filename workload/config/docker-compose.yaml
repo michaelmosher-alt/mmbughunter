@@ -1,0 +1,67 @@
+services:
+  etcd1:
+    container_name: etcd1
+    hostname: etcd1
+    image: gcr.io/etcd-development/etcd:v3.6.6
+    platform: linux/amd64
+    volumes: [etcd1:/data]
+    command:
+      - /usr/local/bin/etcd
+      - --name=etcd1
+      - --data-dir=/data
+      - --listen-client-urls=http://0.0.0.0:2379
+      - --advertise-client-urls=http://etcd1:2379
+      - --listen-peer-urls=http://0.0.0.0:2380
+      - --initial-advertise-peer-urls=http://etcd1:2380
+      - --initial-cluster=etcd1=http://etcd1:2380,etcd2=http://etcd2:2380,etcd3=http://etcd3:2380
+      - --initial-cluster-state=new
+      - --initial-cluster-token=cilium
+  etcd2:
+    container_name: etcd2
+    hostname: etcd2
+    image: gcr.io/etcd-development/etcd:v3.6.6
+    platform: linux/amd64
+    volumes: [etcd2:/data]
+    command:
+      - /usr/local/bin/etcd
+      - --name=etcd2
+      - --data-dir=/data
+      - --listen-client-urls=http://0.0.0.0:2379
+      - --advertise-client-urls=http://etcd2:2379
+      - --listen-peer-urls=http://0.0.0.0:2380
+      - --initial-advertise-peer-urls=http://etcd2:2380
+      - --initial-cluster=etcd1=http://etcd1:2380,etcd2=http://etcd2:2380,etcd3=http://etcd3:2380
+      - --initial-cluster-state=new
+      - --initial-cluster-token=cilium
+  etcd3:
+    container_name: etcd3
+    hostname: etcd3
+    image: gcr.io/etcd-development/etcd:v3.6.6
+    platform: linux/amd64
+    volumes: [etcd3:/data]
+    command:
+      - /usr/local/bin/etcd
+      - --name=etcd3
+      - --data-dir=/data
+      - --listen-client-urls=http://0.0.0.0:2379
+      - --advertise-client-urls=http://etcd3:2379
+      - --listen-peer-urls=http://0.0.0.0:2380
+      - --initial-advertise-peer-urls=http://etcd3:2380
+      - --initial-cluster=etcd1=http://etcd1:2380,etcd2=http://etcd2:2380,etcd3=http://etcd3:2380
+      - --initial-cluster-state=new
+      - --initial-cluster-token=cilium
+  driver:
+    container_name: driver
+    hostname: driver
+    init: true
+    platform: linux/amd64
+    image: cilium-identity-driver:latest
+    build:
+      context: ..
+      dockerfile: driver/Dockerfile
+      additional_contexts:
+        etcd: docker-image://gcr.io/etcd-development/etcd:v3.6.6
+volumes:
+  etcd1:
+  etcd2:
+  etcd3:

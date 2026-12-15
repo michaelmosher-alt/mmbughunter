@@ -1,0 +1,70 @@
+warning: a bare number for --timeout is deprecated; write 1m
++-------------------+------------------+---------+-----------------+---------+--------+-----------------------+--------+-----------+------------+-----------+------------+--------------------+--------+--------------------------+-------------------+
+|     ENDPOINT      |        ID        | VERSION | STORAGE VERSION | DB SIZE | IN USE | PERCENTAGE NOT IN USE | QUOTA  | IS LEADER | IS LEARNER | RAFT TERM | RAFT INDEX | RAFT APPLIED INDEX | ERRORS | DOWNGRADE TARGET VERSION | DOWNGRADE ENABLED |
++-------------------+------------------+---------+-----------------+---------+--------+-----------------------+--------+-----------+------------+-----------+------------+--------------------+--------+--------------------------+-------------------+
+| http://etcd1:2379 | 1aba3a3fa964e40b |   3.6.6 |           3.6.0 |  160 kB | 160 kB |                    0% | 2.1 GB |     false |      false |        11 |        717 |                717 |        |                          |             false |
+| http://etcd2:2379 | d12c0ae85eea1867 |   3.6.6 |           3.6.0 |  160 kB | 160 kB |                    0% | 2.1 GB |      true |      false |        11 |        719 |                719 |        |                          |             false |
+| http://etcd3:2379 | d1512bb4ee5b148e |   3.6.6 |           3.6.0 |  160 kB | 160 kB |                    0% | 2.1 GB |     false |      false |        11 |        719 |                719 |        |                          |             false |
++-------------------+------------------+---------+-----------------+---------+--------+-----------------------+--------+-----------+------------+-----------+------------+--------------------+--------+--------------------------+-------------------+
+== locks
+{"k":"cilium/state/identities/v1/locks/k8s:app=svc0;k8s:io.kubernetes.pod.namespace=ns0/1867a27b5da59a0e","lease":1758552830247279118,"cr":583}
+{"k":"cilium/state/identities/v1/locks/k8s:app=svc11;k8s:io.kubernetes.pod.namespace=ns2/148ea27b5da5d704","lease":1481299978187298564,"cr":700}
+{"k":"cilium/state/identities/v1/locks/k8s:app=svc7;k8s:io.kubernetes.pod.namespace=ns1/1867a27b5da59a0e","lease":1758552830247279118,"cr":613}
+== leases
+found 8 leases
+148ea27b5da5d704
+1867a27b5da59a07
+640ba27b5da5c304
+1867a27b5da59a0e
+640ba27b5da5c309
+1867a27b5da59a15
+640ba27b5da5c30d
+1867a27b5da59a19
+== value keys
+cilium/state/identities/v1/value/k8s:app=svc0;k8s:io.kubernetes.pod.namespace=ns0/agent0
+cilium/state/identities/v1/value/k8s:app=svc0;k8s:io.kubernetes.pod.namespace=ns0/agent2
+cilium/state/identities/v1/value/k8s:app=svc10;k8s:io.kubernetes.pod.namespace=ns1/agent0
+cilium/state/identities/v1/value/k8s:app=svc10;k8s:io.kubernetes.pod.namespace=ns1/agent1
+cilium/state/identities/v1/value/k8s:app=svc10;k8s:io.kubernetes.pod.namespace=ns1/agent2
+cilium/state/identities/v1/value/k8s:app=svc10;k8s:io.kubernetes.pod.namespace=ns1/agent3
+cilium/state/identities/v1/value/k8s:app=svc11;k8s:io.kubernetes.pod.namespace=ns2/agent0
+cilium/state/identities/v1/value/k8s:app=svc11;k8s:io.kubernetes.pod.namespace=ns2/agent2
+cilium/state/identities/v1/value/k8s:app=svc11;k8s:io.kubernetes.pod.namespace=ns2/agent3
+cilium/state/identities/v1/value/k8s:app=svc1;k8s:io.kubernetes.pod.namespace=ns1/agent1
+cilium/state/identities/v1/value/k8s:app=svc1;k8s:io.kubernetes.pod.namespace=ns1/agent2
+cilium/state/identities/v1/value/k8s:app=svc1;k8s:io.kubernetes.pod.namespace=ns1/agent3
+cilium/state/identities/v1/value/k8s:app=svc2;k8s:io.kubernetes.pod.namespace=ns2/agent0
+cilium/state/identities/v1/value/k8s:app=svc2;k8s:io.kubernetes.pod.namespace=ns2/agent1
+cilium/state/identities/v1/value/k8s:app=svc2;k8s:io.kubernetes.pod.namespace=ns2/agent3
+cilium/state/identities/v1/value/k8s:app=svc3;k8s:io.kubernetes.pod.namespace=ns0/agent0
+cilium/state/identities/v1/value/k8s:app=svc3;k8s:io.kubernetes.pod.namespace=ns0/agent1
+cilium/state/identities/v1/value/k8s:app=svc4;k8s:io.kubernetes.pod.namespace=ns1/agent0
+cilium/state/identities/v1/value/k8s:app=svc4;k8s:io.kubernetes.pod.namespace=ns1/agent1
+cilium/state/identities/v1/value/k8s:app=svc4;k8s:io.kubernetes.pod.namespace=ns1/agent2
+cilium/state/identities/v1/value/k8s:app=svc4;k8s:io.kubernetes.pod.namespace=ns1/agent3
+cilium/state/identities/v1/value/k8s:app=svc5;k8s:io.kubernetes.pod.namespace=ns2/agent0
+cilium/state/identities/v1/value/k8s:app=svc5;k8s:io.kubernetes.pod.namespace=ns2/agent1
+cilium/state/identities/v1/value/k8s:app=svc5;k8s:io.kubernetes.pod.namespace=ns2/agent2
+cilium/state/identities/v1/value/k8s:app=svc5;k8s:io.kubernetes.pod.namespace=ns2/agent3
+cilium/state/identities/v1/value/k8s:app=svc6;k8s:io.kubernetes.pod.namespace=ns0/agent0
+cilium/state/identities/v1/value/k8s:app=svc6;k8s:io.kubernetes.pod.namespace=ns0/agent1
+cilium/state/identities/v1/value/k8s:app=svc6;k8s:io.kubernetes.pod.namespace=ns0/agent2
+cilium/state/identities/v1/value/k8s:app=svc6;k8s:io.kubernetes.pod.namespace=ns0/agent3
+cilium/state/identities/v1/value/k8s:app=svc7;k8s:io.kubernetes.pod.namespace=ns1/agent0
+== id keys
+cilium/state/identities/v1/id/256	k8s:app=svc0;k8s:io.kubernetes.pod.namespace=ns0
+cilium/state/identities/v1/id/257	k8s:app=svc9;k8s:io.kubernetes.pod.namespace=ns0
+cilium/state/identities/v1/id/259	k8s:app=svc1;k8s:io.kubernetes.pod.namespace=ns1
+cilium/state/identities/v1/id/260	k8s:app=svc10;k8s:io.kubernetes.pod.namespace=ns1
+cilium/state/identities/v1/id/264	k8s:app=svc11;k8s:io.kubernetes.pod.namespace=ns2
+cilium/state/identities/v1/id/265	k8s:app=svc7;k8s:io.kubernetes.pod.namespace=ns1
+cilium/state/identities/v1/id/266	k8s:app=svc2;k8s:io.kubernetes.pod.namespace=ns2
+cilium/state/identities/v1/id/267	k8s:app=svc8;k8s:io.kubernetes.pod.namespace=ns2
+cilium/state/identities/v1/id/270	k8s:app=svc6;k8s:io.kubernetes.pod.namespace=ns0
+cilium/state/identities/v1/id/272	k8s:app=svc4;k8s:io.kubernetes.pod.namespace=ns1
+cilium/state/identities/v1/id/279	k8s:app=svc3;k8s:io.kubernetes.pod.namespace=ns0
+cilium/state/identities/v1/id/280	k8s:app=svc5;k8s:io.kubernetes.pod.namespace=ns2
+== other
+cilium/.initlock/6a85fd91caeb69d5/640ba27b5da5c304
+cilium/.initlock/fe0389a6da0fe516/640ba27b5da5c304
+end moment: -8883981760637034947 173.93639057967812
