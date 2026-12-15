@@ -29,7 +29,7 @@ These guarantees held across the run, with about 125 to 140 checks each and no f
 - Interrupted switches converge on rerun.
 
 Run `eb41b61f0a134832e98b924423d0472e-69-2`: basic_test, 24 compute hours (about 30 minutes) on the
-standard tier, with `high_availability` faults (kills, partitions and pauses of the phone).
+standard tier, with `high_availability` faults (kills, partitions and pauses of the phone). It completed in 35 minutes.
 Evidence is in [`evidence/`](evidence/), and repros are in [`repro/`](repro/). Each repro takes a nix-android checkout:
 `repro/<script>.sh /path/to/nix-android`. It exits 1 when it reproduces the bug.
 
@@ -180,7 +180,8 @@ checkout, because its Dockerfiles copy `engine/` and `scripts/` from the repo ro
 
 **Workload false positives found and fixed (not bugs):** a race between concurrent drift and
 the "plan pending"/"status clean" checks (5 examples in the run), and an `always(False)`
-recovery check that should have been `unreachable`.
+recovery check that should have been `unreachable`. It failed at the end of the run as "never reached",
+meaning the phone always came back once faults stopped.
 
 **Limits:**
 - The simulator is not Android. Each finding above was re-checked against Android behavior the
