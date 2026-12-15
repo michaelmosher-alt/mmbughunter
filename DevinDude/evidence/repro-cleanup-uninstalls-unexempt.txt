@@ -1,0 +1,15 @@
+--- plan
+remove   org.example.keepme
+idle-no  org.example.keepme (battery-optimization unexempt)
+-- plan only (2 changes); run `android-rebuild switch` to apply
+(exit 3)
+--- switch
+remove   org.example.keepme
+idle-no  org.example.keepme (battery-optimization unexempt)
+uninstalling org.example.keepme...
+✓ applied 2 changes
+--- device writes
+dumpsys window policy
+cmd deviceidle whitelist -org.example.keepme 
+uninstall org.example.keepme
+BUG: cleanup uninstalled org.example.keepme, which the config declares in deviceidleUnexempt

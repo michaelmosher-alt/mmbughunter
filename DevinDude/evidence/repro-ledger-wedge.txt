@@ -1,0 +1,18 @@
+--- switch 1 (records generation 1)
+✓ device matches manifest
+recorded generation 1 for 'repro'
+--- switch 2, killed after 2.json is committed but before its ledger line
+ledger lines: 1; generation files: 1.json 2.json 
+--- switches 3..5 (device converged, each exits 0)
+✓ device matches manifest
+warning: generation 2 already exists; not recording
+(exit 0)
+✓ device matches manifest
+warning: generation 2 already exists; not recording
+(exit 0)
+✓ device matches manifest
+warning: generation 2 already exists; not recording
+(exit 0)
+--- ledger after
+{"generation":1,"time":"2026-12-15T22:43:59Z","serial":"fake","device":"repro","manifest":"$TMP/state/nix-android/repro/generations/1.json","changes":0,"os":{"fingerprint":"google/sdk/emu:15/1:userdebug/dev-keys","incremental":"1"}}
+BUG: three successful switches recorded nothing; the ledger is stuck at generation 1

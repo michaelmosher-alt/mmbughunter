@@ -1,0 +1,14 @@
+--- switch
+upgrade  org.example.app (1→2)
+permflag org.example.app android.permission.READ_CONTACTS (revoke-when-requested → none) (after upgrade)
+installing org.example.app...
+✓ applied 2 changes
+recorded generation 1 for 'repro'
+(switch exit 0)
+--- plan right after
+org.example.app does not request android.permission.READ_CONTACTS: android.permissions."org.example.app" cannot be satisfied
+(plan exit 1)
+--- device writes
+install $TMP/app-v2.apk
+pm clear-permission-flags --user 0 org.example.app android.permission.READ_CONTACTS revoke-when-requested revoked-compat user-fixed user-set
+BUG: switch reported success and recorded a generation, but the declared flags can never apply and the next plan fails (exit 1)

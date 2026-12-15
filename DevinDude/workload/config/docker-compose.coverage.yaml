@@ -1,0 +1,7 @@
+services:
+  driver:
+    environment:
+      ANTITHESIS_SDK_LOCAL_OUTPUT: /tmp/sdk.jsonl
+  device:
+    environment:
+      ANTITHESIS_SDK_LOCAL_OUTPUT: /data/sdk.jsonl

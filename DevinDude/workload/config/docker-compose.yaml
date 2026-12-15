@@ -1,0 +1,26 @@
+services:
+  device:
+    container_name: device
+    hostname: device
+    platform: linux/amd64
+    image: nixdroid-device:latest
+    build:
+      context: ../../..
+      dockerfile: antithesis/nixdroid/device/Dockerfile
+    volumes:
+      - device-data:/data
+  driver:
+    container_name: driver
+    hostname: driver
+    init: true
+    platform: linux/amd64
+    image: nixdroid-driver:latest
+    build:
+      context: ../../..
+      dockerfile: antithesis/nixdroid/driver/Dockerfile
+    environment:
+      DEVICE_HOST: device
+      DEVICE_PORT: "5037"
+      DEVICE_SERIAL: emulator-5554
+volumes:
+  device-data:
