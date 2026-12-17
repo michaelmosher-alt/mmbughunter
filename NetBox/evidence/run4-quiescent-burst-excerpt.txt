@@ -1,0 +1,30 @@
+Run 93a2b44b6bbd511db66aaf69ffd1e67f-70-0, timeline -7135372628420432778.
+Faults stop at 292.27; held-back writes land in the next 0.4 s; the region tree is read until 302.19.
+
+  292.274 driver   {"ts": 1797534218.314, "msg": "quiescent check: stopped faults", "seconds": 180, "rc": 0}
+  292.274 driver   {"ts": 1797534218.314, "msg": "quiescent check: waiting for recovery"}
+  292.368 netbox1  10.89.0.4 - - [17/Dec/2026:19:03:38 +0000] "PATCH /api/dcim/sites/3/ HTTP/1.1" 200 645 "-" "python-requests/2.34.2"
+  292.408 netbox1  10.89.0.4 - - [17/Dec/2026:19:03:38 +0000] "POST /api/dcim/cables/ HTTP/1.1" 201 1315 "-" "python-requests/2.34.2"
+  292.409 netbox2  10.89.0.4 - - [17/Dec/2026:19:03:38 +0000] "PATCH /api/dcim/regions/1/ HTTP/1.1" 200 371 "-" "python-requests/2.34.2"
+  292.467 netbox2  10.89.0.4 - - [17/Dec/2026:19:03:38 +0000] "PATCH /api/dcim/regions/4/ HTTP/1.1" 200 371 "-" "python-requests/2.34.2"
+  292.478 netbox1  10.89.0.4 - - [17/Dec/2026:19:03:38 +0000] "PATCH /api/dcim/regions/5/ HTTP/1.1" 200 371 "-" "python-requests/2.34.2"
+  292.502 netbox1  10.89.0.4 - - [17/Dec/2026:19:03:38 +0000] "PATCH /api/dcim/regions/4/ HTTP/1.1" 200 534 "-" "python-requests/2.34.2"
+  292.514 netbox2  10.89.0.4 - - [17/Dec/2026:19:03:38 +0000] "DELETE /api/ipam/ip-addresses/83/ HTTP/1.1" 204 0 "-" "python-requests/2.34.2"
+  292.515 netbox2  10.89.0.4 - - [17/Dec/2026:19:03:38 +0000] "POST /api/ipam/prefixes/1/available-ips/ HTTP/1.1" 409 72 "-" "python-requests/2.34.2"
+  292.558 netbox1  10.89.0.4 - - [17/Dec/2026:19:03:38 +0000] "DELETE /api/dcim/interfaces/95/ HTTP/1.1" 204 0 "-" "python-requests/2.34.2"
+  292.564 netbox1  10.89.0.4 - - [17/Dec/2026:19:03:38 +0000] "DELETE /api/dcim/interfaces/75/ HTTP/1.1" 204 0 "-" "python-requests/2.34.2"
+  292.584 netbox2  10.89.0.4 - - [17/Dec/2026:19:03:38 +0000] "DELETE /api/dcim/interfaces/ HTTP/1.1" 204 0 "-" "python-requests/2.34.2"
+  292.594 netbox2  10.89.0.4 - - [17/Dec/2026:19:03:38 +0000] "POST /api/ipam/prefixes/ HTTP/1.1" 201 671 "-" "python-requests/2.34.2"
+  292.625 netbox1  10.89.0.4 - - [17/Dec/2026:19:03:38 +0000] "PATCH /api/dcim/interfaces/60/ HTTP/1.1" 404 50 "-" "python-requests/2.34.2"
+  292.645 netbox2  10.89.0.4 - - [17/Dec/2026:19:03:38 +0000] "PATCH /api/dcim/regions/3/ HTTP/1.1" 200 534 "-" "python-requests/2.34.2"
+  292.647 driver   {"ts": 1797534218.687, "msg": "quiescent check: assertions start"}
+  292.654 netbox2  10.89.0.4 - - [17/Dec/2026:19:03:38 +0000] "PATCH /api/dcim/regions/2/ HTTP/1.1" 200 534 "-" "python-requests/2.34.2"
+  292.675 netbox2  10.89.0.4 - - [17/Dec/2026:19:03:38 +0000] "PATCH /api/dcim/regions/3/ HTTP/1.1" 400 60 "-" "python-requests/2.34.2"
+  292.679 netbox2  10.89.0.4 - - [17/Dec/2026:19:03:38 +0000] "DELETE /api/ipam/prefixes/93/ HTTP/1.1" 204 0 "-" "python-requests/2.34.2"
+  292.683 netbox2  10.89.0.4 - - [17/Dec/2026:19:03:38 +0000] "DELETE /api/ipam/ip-addresses/119/ HTTP/1.1" 204 0 "-" "python-requests/2.34.2"
+  302.278 driver   {"ts": 1797534228.318, "msg": "quiescent check: done"}
+  302.361 netbox2  10.89.0.4 - - [17/Dec/2026:19:03:48 +0000] "PATCH /api/dcim/regions/4/ HTTP/1.1" 200 371 "-" "python-requests/2.34.2"
+  302.399 netbox1  10.89.0.4 - - [17/Dec/2026:19:03:48 +0000] "DELETE /api/dcim/interfaces/75/ HTTP/1.1" 404 50 "-" "python-requests/2.34.2"
+  302.430 netbox1  10.89.0.4 - - [17/Dec/2026:19:03:48 +0000] "PATCH /api/dcim/sites/2/ HTTP/1.1" 200 642 "-" "python-requests/2.34.2"
+  302.431 netbox1  10.89.0.4 - - [17/Dec/2026:19:03:48 +0000] "PATCH /api/dcim/regions/2/ HTTP/1.1" 200 371 "-" "python-requests/2.34.2"
+  302.474 netbox1  10.89.0.4 - - [17/Dec/2026:19:03:48 +0000] "DELETE /api/ipam/ip-addresses/43/ HTTP/1.1" 204 0 "-" "python-requests/2.34.2"

@@ -1,0 +1,3 @@
+#!/bin/sh
+touch /workload-active
+until [ -e /timeline-ready ]; do sleep 0.1; done

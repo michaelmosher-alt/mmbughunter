@@ -1,0 +1,75 @@
+# NetBox v4.7.7 under Antithesis: two API nodes and one RQ worker over one
+# PostgreSQL and one Redis. The driver is the only fault-excluded container.
+name: netbox
+
+x-netbox: &netbox
+  image: netbox-antithesis:latest
+  platform: linux/amd64
+  depends_on:
+    migrate:
+      condition: service_completed_successfully
+  environment:
+    DB_HOST: postgres
+    REDIS_HOST: redis
+
+services:
+  postgres:
+    container_name: postgres
+    hostname: postgres
+    image: netbox-postgres:latest
+    platform: linux/amd64
+    environment:
+      POSTGRES_DB: netbox
+      POSTGRES_USER: netbox
+      POSTGRES_PASSWORD: netbox
+    volumes: [pgdata:/var/lib/postgresql/data]
+
+  redis:
+    container_name: redis
+    hostname: redis
+    image: redis:7-bookworm
+    platform: linux/amd64
+    command: ["redis-server", "--appendonly", "yes", "--save", ""]
+    volumes: [redisdata:/data]
+
+  migrate:
+    container_name: migrate
+    hostname: migrate
+    image: netbox-antithesis:latest
+    platform: linux/amd64
+    command: ["migrate"]
+    depends_on: [postgres, redis]
+    environment:
+      DB_HOST: postgres
+      REDIS_HOST: redis
+
+  netbox1:
+    <<: *netbox
+    container_name: netbox1
+    hostname: netbox1
+    command: ["web"]
+
+  netbox2:
+    <<: *netbox
+    container_name: netbox2
+    hostname: netbox2
+    command: ["web"]
+
+  worker:
+    <<: *netbox
+    container_name: worker
+    hostname: worker
+    command: ["worker"]
+
+  driver:
+    container_name: driver
+    hostname: driver
+    init: true
+    platform: linux/amd64
+    image: netbox-driver:latest
+    environment:
+      NETBOX_URLS: http://netbox1:8080,http://netbox2:8080
+
+volumes:
+  pgdata:
+  redisdata:

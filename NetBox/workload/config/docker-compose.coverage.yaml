@@ -1,0 +1,8 @@
+# Local loop only: write the SDK's assertions to a file, and use a container
+# name that can't clash with other local projects' "driver" containers.
+services:
+  driver:
+    container_name: netbox-driver
+    environment:
+      ANTITHESIS_SDK_LOCAL_OUTPUT: /tmp/sdk.jsonl
+      NETBOX_LOCAL: "1"

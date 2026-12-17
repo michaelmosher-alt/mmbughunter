@@ -1,0 +1,81 @@
+Always assertions
+STATUS     ✓    ✗  ID                                NAME
+fail    1.2k    2  d11598e890b0dcd3f1fd072b0c1826c9  a PATCH of one field never reverts another field's acknowledged update
+fail    1.1k  120  532ee9754bee1ac47178aec8c65b65fa  cached interface counts match the interfaces once faults stop
+fail       1  573  3b5957bcf9f23b24a8633ced9761cd46  NetBox never answers HTTP 500 because its own writes deadlock
+fail       1  654  b8ac6c3855e654d1a7d0d70c953fb26f  NetBox never answers HTTP 500 DoesNotExist for a request that raced a delete
+fail    1.5k   39  cdf35579bc5c3897cf082cb5857a4db3  NetBox serves requests on every node once faults stop
+fail    1.1k   47  221eac0d07824258528c374ff2349452  prefix _depth and children match the prefix tree once faults stop
+fail    1.1k   32  e7587aba15b2ea13f63afe4cbc5b0727  region _depth matches the parent chain, with no cycles, once faults stop
+fail    1.4k  176  7553928dfd381bcb5448d9b646f00593  two devices never occupy the same rack units on the same face
+pass    1.0k    0  f0787843da74d5828ac454757695b387  a conditional PATCH succeeds at most once per ETag
+pass    1.1k    0  22f9f5471337fb6787f71b09f501fba5  acknowledged creates survive once faults stop
+pass    1.1k    0  54a1cb4adb504d24c9e10e49b1750abd  acknowledged deletes stay deleted
+pass    1.4k    0  13ad2ed73880216d3f50f9b36007c8fd  an enforce_unique VRF never holds two copies of one address
+pass     904    0  16c4187f46113fe6fe53d410517175e1  available-ips never hands out an address that is already allocated
+pass     905    0  7d9d5471e7b9ecf58ad0aabfb92a4872  available-prefixes never hands out a prefix overlapping an allocated one
+pass    1.1k    0  91e2293ff05a721711e8e97d13c81dd6  interface cable fields and traced paths match the cables once faults stop
+pass    1.3k    0  71b67cb4306a88f287129f5793deabd7  prefixes allocated from one container never overlap
+pass    1.4k    0  c1c2a227da38cc267a6629a2164a09fd  the allocation VRF never holds two copies of one address
+
+Always: Commands finish with zero exit code
+STATUS     ✓  ✗  ID                                NAME
+pass    1.5k  0  56b0358d3246d2df435d0840cce295db  main/first_start_workload
+pass     13k  0  0ef9cdaeee9a10d07026724a1ee43eb9  main/serial_driver_wait
+
+Antithesis SDK version is supported
+STATUS     ✓  ✗  ID                                NAME
+pass    7.1k  0  c6f964d74a977b187e6b0ceb163e527b  Language name: Python, sdk version: 0.4.1
+
+Reachability assertions
+STATUS     ✓  ✗  ID                                NAME
+pass     767  0  3f225fbe1355a590b60494014ef8eda5  a bulk delete of interfaces succeeds
+pass     692  0  ec0b6dfc443472ebdbb334517ae5eb98  a conditional PATCH is rejected with 412
+pass     819  0  6c2822e130b324656458fa2c7e32ae32  a device moves to new rack units
+pass    1.3k  0  882c1c73a6d8639bff0bffca07202fb1  a NetBox node answers with a 5xx error
+pass     839  0  64fb050c05531ba07bae61a0fe8e699f  a prefix changes its network
+pass     905  0  b820d75f6c3f1a773ec46a2a41936a28  a region moves under another region
+pass     837  0  95aeba8dfca98839c171afd1d4a448ee  an interface moves to another device
+pass     800  0  770d10031ba7ddb258bedc90c6186ac1  available-ips reports the pool exhausted
+pass     711  0  b953233e7c2bda99d99371a2dc1bec64  available-prefixes reports the container full
+pass     753  0  2776fa00481e910dd631eb14f2b20ad5  NetBox rejects a cable to an interface that is already cabled
+pass     922  0  19e6a20a01f17fa534836b53314cd1b2  NetBox rejects a device placed in occupied rack units
+pass     954  0  833df61fbb2599d666efef8b7c75ff7c  NetBox rejects a duplicate IP in an enforce_unique VRF
+pass     866  0  d9c3df41d36771c68f5d49c296fc07fd  NetBox rejects a region move that would create a cycle
+pass    1.5k  0  b9670c04ff0b861398a3ff872c32cd99  the workload starts
+
+Sometimes assertions
+STATUS     ✓     ✗  ID                                NAME
+pass    1.5k     0  7479132230dd9c36aed9016756f60f6a  a quiescent check stops faults
+pass     884   876  c2bcc2c6897e62f2888106ae5cf690a0  available-ips allocates several addresses in one request
+pass     780  1.3k  9008ab18447ad03042ab4c09a7531126  the available-ips pool is nearly full
+pass     683  1.4k  0e73aeeba67807729b023078b5f303fa  the rack holds 4 or more devices
+pass     339  1.1k  5f4e770d394c92affa0c5701937cd914  two or more cables are connected at once
+
+Unreachability assertions
+STATUS  ✓  ✗  ID                                NAME
+pass    0  0  5b0623cf5707ebef38eac9518d6385d0  a GET of a site returns no ETag
+pass    0  0  5fe50bc62245d29b75baa4605ae153b6  ANTITHESIS_STOP_FAULTS is missing in the driver
+
+(ungrouped)
+STATUS    ✓  ✗  ID                                NAME
+pass      1  0  ff0bd9d8c4dfb26b0098dd727dda20da  All commands were run to completion at least once
+pass      1  0  5912690369f1a87d5d98715ebfd35b82  All commands were started at least once
+pass      1  0  c1892c3ec6df9c69ec5ff7e52e4ae97d  All paths valid during Antithesis instrumentation
+pass      0  0  e53149ec615815960c9792a18191c9e1  AlwaysOrUnreachable assertions
+pass      7  0  2c9044cb39a45e6b53f14c8430e114ff  Containers joined the Antithesis network
+pass      1  0  4a1d9c2abd2d220454711f2a31559b9b  Logging output was limited
+pass      0  0  7b0742317b22d173e73633cf341e645a  Never: Invalid commands found
+pass      1  0  e1fb32a9983ea150a19565d2e361f9eb  No Antithesis build errors
+pass      1  0  9937dabdf298c0d140e1001d83a95bd2  No Antithesis build warnings
+pass      0  0  1ea488bbfbf3331fc8687430e90262fb  No Antithesis errors
+pass      0  0  3e8a079a9d3ef900149c4f004868e9ac  No Antithesis session errors
+pass      0  0  e7d20adf1e32cdff9c00db806f587344  No unexpected container exits
+pass      0  0  0eccc338a31d4eac4f12938fa053ea2b  No unexpected crashes
+pass      1  0  1a6f52995ca1179f6864f8d35f2ed895  Paths found for Antithesis instrumentation
+pass    98k  0  c4386cb75c3a5407227cac7868a1249d  Peak memory usage
+pass      5  0  4c9aaffcf8fb719faa38c184f68d6b03  Software images match expected platform
+pass      1  0  81269b2cac0314b8bdb15ab87070b525  Test ran with full parallelism
+pass      1  0  3a9598c22ec346435a7f35bbd569aeec  The Antithesis Fault Injector was started
+pass      1  0  86f873d5b9d2327f6acff660eca52133  Unique commands found
+pass      1  0  3e7ce211fb0cd5a4ce5df908f47245f8  Virtual time per wall time
